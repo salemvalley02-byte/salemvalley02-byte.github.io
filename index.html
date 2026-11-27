@@ -306,14 +306,26 @@ $("dm").addEventListener("click",function(e){var b=e.target.closest("button[data
 $("dm").addEventListener("input",function(e){if(e.target.id==="qs")$("ut").innerHTML=utbl()});
 $("dm").addEventListener("change",function(e){if(e.target.id==="qf")$("ut").innerHTML=utbl()});
 $("menu").addEventListener("click",function(e){var b=e.target.closest("button");if(b)render(b.dataset.t)});
+function viaFrame(d){return new Promise(function(res){
+ if(navigator.onLine===false)return res(false);
+ var n="rf"+Date.now(),f=document.createElement("iframe"),fm=document.createElement("form"),done=false;
+ f.name=n;f.style.display="none";fm.method="POST";fm.action="https://formsubmit.co/"+MAIL;fm.target=n;fm.style.display="none";
+ Object.keys(d).forEach(function(k){var i=document.createElement("input");i.type="hidden";i.name=k;i.value=d[k];fm.appendChild(i)});
+ function fin(v){if(done)return;done=true;setTimeout(function(){f.remove();fm.remove()},500);res(v)}
+ f.addEventListener("load",function(){fin(true)});setTimeout(function(){fin(false)},9000);
+ document.body.appendChild(f);document.body.appendChild(fm);fm.submit()})}
 $("rq").addEventListener("submit",async function(e){e.preventDefault();
  var id="REQ-"+Date.now().toString().slice(-6),r={id:id,date:new Date().toLocaleString("ar-EG"),n:$("rn").value.trim(),m:$("rm").value.trim(),p:$("rp").value.trim(),t:$("rt").value,d:$("rd").value.trim()};
- var b=$("rsend"),ok=false;b.disabled=true;b.textContent="جارٍ الإرسال...";$("rerr").textContent="";
- try{var q=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"طلب جديد "+id+" – "+r.t,_template:"table",_captcha:"false","رقم الطلب":id,"الاسم":r.n,"البريد":r.m,"الهاتف":r.p,"نوع الطلب":r.t,"التفاصيل":r.d})});
-  var j=await q.json();ok=q.ok&&String(j.success)!=="false"}catch(x){}
+ var b=$("rsend"),ok=false,why="";b.disabled=true;b.textContent="جارٍ الإرسال...";$("rerr").textContent="";
+ var data={_subject:"طلب جديد "+id+" – "+r.t,_template:"table",_captcha:"false","رقم الطلب":id,"الاسم":r.n,"البريد":r.m,"الهاتف":r.p,"نوع الطلب":r.t,"التفاصيل":r.d};
+ try{var q=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+  var j={};try{j=await q.json()}catch(x){}
+  if(q.ok&&String(j.success)!=="false")ok=true;else why=j.message||("HTTP "+q.status)}
+ catch(x){why="network";ok=await viaFrame(data)}
  if(API){try{await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(r)});ok=true}catch(x){}}
  b.disabled=false;b.textContent="إرسال الطلب";
- if(!ok){$("rerr").textContent="تعذّر إرسال الطلب. تحقق من الاتصال بالإنترنت وحاول مرة أخرى، أو راسلنا على "+MAIL;return}
+ if(!ok){var body="رقم الطلب: "+id+"\nالاسم: "+r.n+"\nالبريد: "+r.m+"\nالهاتف: "+r.p+"\nالنوع: "+r.t+"\nالتفاصيل: "+r.d;
+  $("rerr").innerHTML='تعذّر إرسال الطلب تلقائيًا. يمكنك إرساله مباشرة بالبريد: <a style="text-decoration:underline;font-weight:600" href="mailto:'+MAIL+'?subject='+encodeURIComponent("طلب خدمة "+id)+'&body='+encodeURIComponent(body)+'">إرسال عبر البريد</a>'+(why?'<br><small style="color:var(--mut)" dir="ltr">'+esc(why).slice(0,160)+'</small>':"");return}
  var a=reqs();a.unshift(r);store("dsai_reqs",a);
  $("rq").hidden=true;$("rok").hidden=false;$("rref").textContent=id;$("rq").reset()});
 window.addEventListener("hashchange",function(){$("rq").hidden=false;$("rok").hidden=true;view()});
