@@ -325,7 +325,7 @@ $("rq").addEventListener("submit",async function(e){e.preventDefault();
  if(API){try{await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(r)});ok=true}catch(x){}}
  b.disabled=false;b.textContent="إرسال الطلب";
  if(!ok){var body="رقم الطلب: "+id+"\nالاسم: "+r.n+"\nالبريد: "+r.m+"\nالهاتف: "+r.p+"\nالنوع: "+r.t+"\nالتفاصيل: "+r.d;
-  $("rerr").innerHTML='تعذّر إرسال الطلب تلقائيًا. يمكنك إرساله مباشرة بالبريد: <a style="text-decoration:underline;font-weight:600" href="mailto:'+MAIL+'?subject='+encodeURIComponent("طلب خدمة "+id)+'&body='+encodeURIComponent(body)+'">إرسال عبر البريد</a>'+(why?'<br><small style="color:var(--mut)" dir="ltr">'+esc(why).slice(0,160)+'</small>':"");return}
+  $("rerr").innerHTML='تعذّر الإرسال التلقائي، وسيُفتح تطبيق البريد وفيه طلبك جاهز، فقط اضغط «إرسال». إن لم يُفتح: <a style="text-decoration:underline;font-weight:600" href="mailto:'+MAIL+'?subject='+encodeURIComponent("طلب خدمة "+id)+'&body='+encodeURIComponent(body)+'">إرسال عبر البريد</a>'+(why?'<br><small style="color:var(--mut)" dir="ltr">'+esc(why).slice(0,160)+'</small>':"");var lk=$("rerr").querySelector("a");if(lk)setTimeout(function(){location.href=lk.href},500);return}
  var a=reqs();a.unshift(r);store("dsai_reqs",a);
  $("rq").hidden=true;$("rok").hidden=false;$("rref").textContent=id;$("rq").reset()});
 window.addEventListener("hashchange",function(){$("rq").hidden=false;$("rok").hidden=true;view()});
