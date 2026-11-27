@@ -318,7 +318,7 @@ $("rq").addEventListener("submit",async function(e){e.preventDefault();
  var id="REQ-"+Date.now().toString().slice(-6),r={id:id,date:new Date().toLocaleString("ar-EG"),n:$("rn").value.trim(),m:$("rm").value.trim(),p:$("rp").value.trim(),t:$("rt").value,d:$("rd").value.trim()};
  var b=$("rsend"),ok=false,why="";b.disabled=true;b.textContent="جارٍ الإرسال...";$("rerr").textContent="";
  var data={_subject:"طلب جديد "+id+" – "+r.t,_template:"table",_captcha:"false","رقم الطلب":id,"الاسم":r.n,"البريد":r.m,"الهاتف":r.p,"نوع الطلب":r.t,"التفاصيل":r.d};
- try{var q=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+ if(!API)try{var q=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
   var j={};try{j=await q.json()}catch(x){}
   if(q.ok&&String(j.success)!=="false")ok=true;else why=j.message||("HTTP "+q.status)}
  catch(x){why="network";ok=await viaFrame(data)}
