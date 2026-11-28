@@ -1,6 +1,6 @@
 // Google Apps Script – RDC-QENA: طلبات الخدمة + حسابات المستخدمين الجديدة
 const EMAIL = 'salemvalley02@gmail.com';
-const KEY = 'ضع-هنا-مفتاح-سري-طويل'; // غيّره؛ هو نفسه الذي تكتبه في لوحة المسؤول
+const KEY = 'DC%N8EmYN57P-!xHP'
 
 function sh_(name, head) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
